@@ -1,29 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const executablePath = process.env.CHROMIUM; // valinnainen: valmiiksi asennettu selain
 export default defineConfig({
   testDir: './specs',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
-  use: {
-    baseURL: 'http://localhost:4444',
-    trace: 'on-first-retry',
-  },
+  reporter: 'list',
+  use: { baseURL: 'http://localhost:4444', locale: 'fi-FI', launchOptions: { executablePath, args: ['--autoplay-policy=no-user-gesture-required'] } },
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'mobile-chrome',
-      use: { ...devices['Pixel 5'] },
-    },
+    { name: 'tietokone', use: { ...devices['Desktop Chrome'], locale: 'fi-FI' } },
+    { name: 'kännykkä', use: { ...devices['Pixel 5'], locale: 'fi-FI' } },
   ],
-  webServer: {
-    command: 'npx serve public -l 4444',
-    url: 'http://localhost:4444',
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: { command: 'python3 -m http.server 4444 --directory ../public', url: 'http://localhost:4444', reuseExistingServer: !process.env.CI },
 });

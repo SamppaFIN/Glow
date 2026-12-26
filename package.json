@@ -1,14 +1,15 @@
 {
   "name": "glow",
-  "version": "0.1.0",
-  "description": "Sacred Geometry Rhythm Game — napauta pulssaavia geometrisia kuvioita oikealla ajoituksella.",
+  "version": "1.0.0",
+  "description": "Rytmipeli lasimaalauksessa: napauta, kun valonsäde osuu ruutuun, ja ikkuna alkaa soida.",
   "type": "module",
   "scripts": {
     "dev": "tsc --watch",
+    "start": "python3 -m http.server 4444 --directory public",
     "build": "tsc",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test -c e2e",
     "lint": "tsc --noEmit",
     "deploy": "git subtree push --prefix=public origin gh-pages"
   },
