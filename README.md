@@ -2,7 +2,7 @@
 
 Rytmipeli lasimaalauksessa. Valonsäde kiertää ikkunaruusua. Napauta, kun se osuu värilliseen ruutuun: ruutu syttyy ja jää soimaan. Kun koko ikkuna hehkuu, olet rakentanut kappaleen.
 
-**Pelaa:** https://samppafin.github.io/glow/
+**Pelaa:** https://samppafin.github.io/Glow/
 
 ## Näin pelaat
 
